@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.11.1] – 2026-12-26
+
+### Changed
+
+- Calls Google Ads API v26 instead of v23, which Google shuts down in February 2027. Conversion uploads, the connection test and the creation of conversion actions would stop working then. Google lists v26 as supported until November 2027.
+
 ## [1.11.0] – 2026-10-21
 
 ### Added
