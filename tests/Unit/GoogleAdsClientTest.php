@@ -28,12 +28,12 @@ function make_client(string $login_customer_id = '', string $conversion_action_i
 }
 
 /**
- * Message Google Ads API v23 returns for ConversionUploadError EXPIRED_EVENT.
+ * Message Google Ads API v26 returns for ConversionUploadError EXPIRED_EVENT.
  */
 const EXPIRED_EVENT_MESSAGE = "The imported event can't be recorded because its click occurred before this conversion's click-through window. Make sure you import the most recent data.";
 
 /**
- * Builds a REST `partialFailureError` in the shape Google Ads API v23 returns.
+ * Builds a REST `partialFailureError` in the shape Google Ads API v26 returns.
  *
  * The error is a google.rpc.Status whose `details` holds a single
  * GoogleAdsFailure. Each error is given as [error code category, code, message],
@@ -61,7 +61,7 @@ function partial_failure_error(array ...$errors): array {
             : "Multiple errors in 'conversions' field. Details are provided in the 'details' field.",
         'details' => [
             [
-                '@type'  => 'type.googleapis.com/google.ads.googleads.v23.errors.GoogleAdsFailure',
+                '@type'  => 'type.googleapis.com/google.ads.googleads.v26.errors.GoogleAdsFailure',
                 'errors' => $failure_errors,
             ],
         ],
@@ -112,7 +112,7 @@ function uploaded_conversion(Click_Id_Type $type, string $click_id): array {
 
 /**
  * ConversionUploadError codes in the permanent set, with the messages
- * Google Ads API v23 documents for them (verbatim, typos included).
+ * Google Ads API v26 documents for them (verbatim, typos included).
  */
 dataset('permanent upload errors', [
     'UNPARSEABLE_GCLID'                                  => ['UNPARSEABLE_GCLID', 'The imported gclid could not be decoded.'],
@@ -384,7 +384,7 @@ describe('Google_Ads_Client::test_connection() phase 2', function () {
         $client->test_connection();
 
         // Verify GAQL endpoint URL.
-        expect($captured_url)->toBe('https://googleads.googleapis.com/v23/customers/1234567890/googleAds:search');
+        expect($captured_url)->toBe('https://googleads.googleapis.com/v26/customers/1234567890/googleAds:search');
 
         // Verify headers.
         expect($captured_headers['Authorization'])->toBe('Bearer fresh_token');
@@ -1454,7 +1454,7 @@ describe('Google_Ads_Client::create_conversion_action()', function () {
         $client->create_conversion_action('My Lead', 250.0, 'EUR', 'IMPORTED_LEAD');
 
         // Verify endpoint URL.
-        expect($captured_url)->toBe('https://googleads.googleapis.com/v23/customers/1234567890/conversionActions:mutate');
+        expect($captured_url)->toBe('https://googleads.googleapis.com/v26/customers/1234567890/conversionActions:mutate');
 
         // Verify payload structure.
         $create = $captured_body['operations'][0]['create'];

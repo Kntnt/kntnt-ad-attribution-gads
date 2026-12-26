@@ -38,7 +38,7 @@ final class Google_Ads_Client {
 	 * @var string
 	 * @since 0.3.0
 	 */
-	private const API_BASE_URL = 'https://googleads.googleapis.com/v23';
+	private const API_BASE_URL = 'https://googleads.googleapis.com/v26';
 
 	/**
 	 * Transient key for cached access token.
@@ -66,7 +66,7 @@ final class Google_Ads_Client {
 	 * retried when the settings are saved.
 	 *
 	 * Each code maps to a lowercase fragment of the message Google Ads API
-	 * v23 documents for it. The fragments are the fallback for partial
+	 * v26 documents for it. The fragments are the fallback for partial
 	 * failures that carry no parseable error code, and avoid apostrophes so
 	 * a typographic variant cannot break them.
 	 *

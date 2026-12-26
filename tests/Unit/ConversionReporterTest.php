@@ -1474,7 +1474,7 @@ describe('Conversion_Reporter::process()', function () {
             fn ($response) => $response['body'] ?? '',
         );
 
-        // Partial failure as returned by Google Ads API v23 for a click that
+        // Partial failure as returned by Google Ads API v26 for a click that
         // is older than the conversion action's click-through window.
         $message = "The imported event can't be recorded because its click occurred before this conversion's click-through window. Make sure you import the most recent data.";
         Functions\expect('wp_remote_post')
@@ -1487,7 +1487,7 @@ describe('Conversion_Reporter::process()', function () {
                         'message' => "{$message}, at conversions[0].gclid",
                         'details' => [
                             [
-                                '@type'  => 'type.googleapis.com/google.ads.googleads.v23.errors.GoogleAdsFailure',
+                                '@type'  => 'type.googleapis.com/google.ads.googleads.v26.errors.GoogleAdsFailure',
                                 'errors' => [
                                     [
                                         'errorCode' => ['conversionUploadError' => 'EXPIRED_EVENT'],
